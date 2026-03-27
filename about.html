@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>T-Core Builds | About</title>
+    <style>
+        :root {
+            --bg-dark: #0a0a0c;
+            --accent-blue: #007bff;
+            --accent-glow: rgba(0, 123, 255, 0.4);
+            --glass-blue: rgba(0, 123, 255, 0.07);
+            --text-light: #f4f4f4;
+            --text-dim: #a0a0a0;
+            --border-white: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 12, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-white);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--accent-blue);
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+        .logo span { color: white; }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+        nav li { margin-left: 2rem; }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+        nav a:hover, nav a.active { color: var(--accent-blue); }
+        nav a img { width: 20px; height: 20px; filter: brightness(2); }
+
+        /* --- Layout --- */
+        main {
+            padding: 160px 10% 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            background: linear-gradient(to bottom, #fff 30%, var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* --- Mission Grid --- */
+        .mission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 100px;
+            align-items: center;
+        }
+
+        .mission-text h2 {
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+            font-size: 2rem;
+            text-transform: uppercase;
+        }
+
+        /* --- Custom PC Cards --- */
+        .programs-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: var(--glass-blue);
+            border: 1px solid var(--border-white);
+            padding: 40px;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 10px 30px rgba(0, 123, 255, 0.2);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+        }
+
+        .card p {
+            color: var(--text-dim);
+            font-size: 1rem;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 60px 10% 40px;
+            text-align: center;
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border-white);
+            background: var(--bg-dark);
+            color: var(--text-dim);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .mission-grid { grid-template-columns: 1fr; text-align: center; }
+            main { padding-top: 120px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">T-CORE<span>BUILDS</span></a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li>
+                    <a href="cart.html">
+                        <img src="https://uxwing.com/wp-content/themes/uxwing/download/e-commerce-currency-shopping/shopping-cart-white-icon.png" alt="Cart" />
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <h1>Hand-Built Performance</h1>
+            <p class="subtitle">At T-Core Builds, we believe your computer should be a piece of art. We specialize in high-end, custom-built rigs that are ready to dominate right out of the box.</p>
+        </section>
+
+        <section class="mission-grid">
+            <div class="mission-text">
+                <h2>The T-Core Standard</h2>
+                <p>Every PC we sell is personally assembled, cable-managed, and stress-tested by a master technician. We don't just ship parts; we ship optimized systems. From liquid-cooling loops to custom RGB profiles, we handle the complexity so you can focus on the performance.</p>
+            </div>
+            <div class="mission-visual">
+                <div style="width:100%; height:200px; background: linear-gradient(45deg, var(--glass-blue), transparent); border-radius: 20px; border: 1px dashed var(--accent-blue); display: flex; align-items: center; justify-content: center; color: var(--accent-blue); font-weight: bold; letter-spacing: 5px; text-align: center; padding: 20px;">
+                    ZERO BLOATWARE // 100% POWER
+                </div>
+            </div>
+        </section>
+
+        <h2 style="text-align: center; margin-bottom: 40px; text-transform: uppercase; letter-spacing: 2px;">Our Solutions</h2>
+        
+        <div class="programs-container">
+            <div class="card">
+                <span class="card-icon">⚡</span>
+                <h3>Signature Pre-Builds</h3>
+                <p>Designed for the player who wants peak performance now. These curated custom PCs feature our favorite high-end hardware combinations, pre-configured and ready to ship within 24 hours.</p>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">💎</span>
+                <h3>Bespoke Commissions</h3>
+                <p>Looking for a one-of-a-kind showpiece? Work with us to design a fully custom rig. Tell us your budget and your goal, and we will build a tailored monster specifically for your needs.</p>
+            </div>
+        </div>
+
+        <section style="margin-top: 100px; text-align: center;">
+            <p style="font-style: italic; color: var(--accent-blue); font-size: 1.4rem;">"Built by enthusiasts, for enthusiasts."</p>
+        </section>
+    </main>
+
+<footer>
+    <div class="logo" style="margin-bottom: 20px;">T-CORE<span>BUILDS</span></div>
+    <p>&copy; 2026 T-Core Builds Custom PC Solutions. All Rights Reserved.</p>
+</footer>
+</body>
+</html>

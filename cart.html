@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>T-Core Builds | Tactical Cart</title>
+    <style>
+        :root {
+            --bg-dark: #0a0a0c;
+            --surface: #0f0f12;
+            --accent-blue: #007bff;
+            --accent-glow: rgba(0, 123, 255, 0.2);
+            --text-light: #f4f4f4;
+            --text-dim: #a0a0a0;
+            --border-white: rgba(255, 255, 255, 0.08);
+            --danger: #ff4d4d;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+        body { background: var(--bg-dark); color: var(--text-light); line-height: 1.6; overflow-x: hidden; }
+
+        /* --- Header --- */
+        header {
+            position: fixed; top: 0; width: 100%; padding: 1.5rem 10%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(10, 10, 12, 0.9); backdrop-filter: blur(10px);
+            z-index: 1000; border-bottom: 1px solid var(--border-white);
+        }
+        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; color: var(--accent-blue); text-transform: uppercase; }
+        .logo span { color: white; }
+        nav ul { list-style: none; display: flex; align-items: center; }
+        nav li { margin-left: 2rem; }
+        nav a { color: white; text-decoration: none; font-weight: 500; transition: 0.3s; text-transform: uppercase; font-size: 0.9rem; }
+        
+        /* --- Cart Icon & Badge --- */
+        .cart-link { position: relative; display: flex; align-items: center; }
+        .cart-link img { width: 22px; height: 22px; filter: brightness(2); }
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--accent-blue);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 900;
+            padding: 2px 6px;
+            border-radius: 50%;
+            min-width: 18px;
+            text-align: center;
+            border: 2px solid var(--bg-dark);
+            display: none; /* Hidden when 0 */
+        }
+
+        /* --- Cart Layout --- */
+        main {
+            padding: 140px 10% 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+            min-height: 80vh;
+        }
+
+        /* --- Sidebar: Folder Management --- */
+        .cart-sidebar {
+            background: var(--surface);
+            border: 1px solid var(--border-white);
+            border-radius: 12px;
+            padding: 25px;
+            height: fit-content;
+        }
+        .sidebar-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent-blue); margin-bottom: 20px; }
+        
+        .folder-list { list-style: none; }
+        .folder-item {
+            padding: 12px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s;
+            font-weight: 600;
+            background: rgba(255,255,255,0.03);
+        }
+        .folder-item:hover { background: rgba(0, 123, 255, 0.1); }
+        .folder-item.active { background: var(--accent-blue); color: white; }
+        .del-folder { font-size: 1.2rem; opacity: 0.5; transition: 0.3s; }
+        .del-folder:hover { opacity: 1; color: var(--danger); }
+
+        .add-folder-btn {
+            width: 100%; padding: 12px; background: none;
+            border: 1px dashed var(--accent-blue); color: var(--accent-blue);
+            border-radius: 6px; cursor: pointer; font-weight: bold; margin-top: 15px;
+        }
+
+        /* --- Main Content --- */
+        .cart-content { display: flex; flex-direction: column; gap: 20px; }
+        .folder-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .folder-header h2 { font-size: 2rem; font-weight: 800; text-transform: uppercase; }
+
+        .item-card {
+            background: var(--surface); border: 1px solid var(--border-white);
+            padding: 20px; border-radius: 12px; display: grid;
+            grid-template-columns: 100px 1fr 150px 50px; align-items: center;
+            gap: 20px; transition: 0.3s;
+        }
+        .item-card:hover { border-color: var(--accent-blue); }
+        .item-img { width: 100%; height: 80px; object-fit: contain; background: #000; border-radius: 8px; }
+        .item-info h4 { font-size: 1.1rem; text-transform: uppercase; }
+        .item-info p { font-size: 0.8rem; color: var(--text-dim); }
+        .item-price { font-weight: 800; font-size: 1.2rem; color: var(--accent-blue); }
+        
+        .remove-btn { 
+            background: none; border: none; color: var(--text-dim); 
+            cursor: pointer; font-size: 1.5rem; transition: 0.3s;
+        }
+        .remove-btn:hover { color: var(--danger); }
+
+        /* --- Checkout Bar --- */
+        .checkout-bar {
+            margin-top: 40px; padding: 30px; background: var(--surface);
+            border: 1px solid var(--accent-blue); border-radius: 15px;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+        .total-label { font-size: 0.9rem; color: var(--text-dim); text-transform: uppercase; }
+        .total-price { font-size: 2.5rem; font-weight: 900; }
+        .buy-now-btn {
+            background: var(--accent-blue); color: white; padding: 15px 40px;
+            border: none; border-radius: 8px; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 2px;
+            cursor: pointer; transition: 0.3s;
+        }
+        .buy-now-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px var(--accent-glow); }
+
+        .empty-msg { text-align: center; padding: 100px 0; color: var(--text-dim); font-style: italic; }
+
+        footer {
+            padding: 60px 10% 40px; text-align: center; font-size: 0.8rem;
+            border-top: 1px solid var(--border-white); background: var(--bg-dark); color: var(--text-dim);
+        }
+
+        @media (max-width: 900px) {
+            main { grid-template-columns: 1fr; }
+            .item-card { grid-template-columns: 1fr 1fr; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo" style="text-decoration: none;">T-CORE<span>BUILDS</span></a>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li>
+                <a href="cart.html" class="cart-link active">
+                    <img src="https://uxwing.com/wp-content/themes/uxwing/download/e-commerce-currency-shopping/shopping-cart-white-icon.png" alt="Cart" />
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <aside class="cart-sidebar">
+        <h3 class="sidebar-title">Project Folders</h3>
+        <div class="folder-list" id="folderList"></div>
+        <button class="add-folder-btn" onclick="createNewFolder()">+ New Project Slot</button>
+    </aside>
+
+    <section class="cart-content">
+        <div class="folder-header">
+            <h2 id="activeFolderName">Main Build Slot</h2>
+        </div>
+        
+        <div id="itemList"></div>
+
+        <div class="checkout-bar" id="checkoutBar">
+            <div>
+                <p class="total-label">Build Subtotal</p>
+                <p class="total-price" id="totalPrice">$0</p>
+            </div>
+            <button class="buy-now-btn" onclick="checkout()">Finalize Build</button>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="logo" style="margin-bottom: 20px;">T-CORE<span>BUILDS</span></div>
+    <p>&copy; 2026 T-Core Builds Custom PC Solutions. All Rights Reserved.</p>
+</footer>
+
+<script>
+    // DATA PERSISTENCE
+    let data = JSON.parse(localStorage.getItem('tcoreCarts')) || {
+        "Main Build Slot": []
+    };
+    
+    let activeFolder = Object.keys(data)[0];
+
+    function save() {
+        localStorage.setItem('tcoreCarts', JSON.stringify(data));
+        updateBadge();
+        render();
+    }
+
+    function updateBadge() {
+        const badge = document.getElementById('cartBadge');
+        // Count total items across ALL folders
+        const totalCount = Object.values(data).reduce((acc, folder) => acc + folder.length, 0);
+        
+        if (totalCount > 0) {
+            badge.innerText = totalCount;
+            badge.style.display = 'block';
+        } else {
+            badge.style.display = 'none';
+        }
+    }
+
+    function createNewFolder() {
+        const name = prompt("Enter project name:", "Core System " + (Object.keys(data).length + 1));
+        if(name && !data[name]) {
+            data[name] = [];
+            activeFolder = name;
+            save();
+        }
+    }
+
+    function deleteFolder(folderName, event) {
+        event.stopPropagation();
+        if(Object.keys(data).length <= 1) return alert("System requires at least one active build slot.");
+        if(confirm(`Wipe "${folderName}" and all allocated components?`)) {
+            delete data[folderName];
+            activeFolder = Object.keys(data)[0];
+            save();
+        }
+    }
+
+    function removeItem(index) {
+        data[activeFolder].splice(index, 1);
+        save();
+    }
+
+    function render() {
+        // Render Folder Sidebar
+        const folderList = document.getElementById('folderList');
+        folderList.innerHTML = '';
+        Object.keys(data).forEach(name => {
+            const div = document.createElement('div');
+            div.className = `folder-item ${name === activeFolder ? 'active' : ''}`;
+            div.innerHTML = `
+                <span>${name}</span>
+                <span class="del-folder" onclick="deleteFolder('${name}', event)">&times;</span>
+            `;
+            div.onclick = () => { activeFolder = name; render(); };
+            folderList.appendChild(div);
+        });
+
+        // Update UI
+        document.getElementById('activeFolderName').innerText = activeFolder;
+        const itemList = document.getElementById('itemList');
+        itemList.innerHTML = '';
+
+        let total = 0;
+
+        if(data[activeFolder].length === 0) {
+            itemList.innerHTML = `<div class="empty-msg">No hardware allocated to this slot. Visit the Armory to begin.</div>`;
+            document.getElementById('checkoutBar').style.display = 'none';
+        } else {
+            document.getElementById('checkoutBar').style.display = 'flex';
+            data[activeFolder].forEach((item, index) => {
+                const priceNum = parseInt(item.price.replace(/[^0-9]/g, ''));
+                total += priceNum;
+
+                const card = document.createElement('div');
+                card.className = 'item-card';
+                card.innerHTML = `
+                    <img src="${item.img}" class="item-img">
+                    <div class="item-info">
+                        <h4>${item.name}</h4>
+                        <p>${item.series || 'Custom Spec'}</p>
+                    </div>
+                    <div class="item-price">${item.price}</div>
+                    <button class="remove-btn" onclick="removeItem(${index})">&times;</button>
+                `;
+                itemList.appendChild(card);
+            });
+        }
+
+        document.getElementById('totalPrice').innerText = `$${total.toLocaleString()}`;
+    }
+
+    function checkout() {
+        alert(`Initializing secure transaction for ${activeFolder}. Final value: ${document.getElementById('totalPrice').innerText}.`);
+    }
+
+    // Initialize
+    updateBadge();
+    render();
+</script>
+
+</body>
+</html>
